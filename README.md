@@ -55,19 +55,20 @@ python3 convert_to_markdown.py
 
 ## SEO 教程站点
 
-`seo-book/` 是一本从入门到进阶的 Google SEO 教程，用 VitePress 构建，目前 24 篇：
+`seo-book/` 是一本从入门到进阶的 Google SEO 教程，用 VitePress 构建，目前 23 篇：
 
-- `docs/guide/` — 入门：搜索引擎原理、排名因素、关键词研究、页面 SEO、技术 SEO
-- `docs/advanced/` — 进阶：外链、内容 SEO、程序化 SEO、多语言、网站架构、数据分析、AI SEO、惩罚恢复
-- `docs/tools/` — 工具：Google Search Console、Google Analytics、关键词工具、技术工具
+- `docs/guide/` — 入门：搜索引擎原理、关键词研究、页面 SEO、技术 SEO、排名因素
+- `docs/tools/` — 工具：Google Search Console、关键词工具、技术工具、Google Analytics
+- `docs/advanced/` — 进阶：内容 SEO、网站架构、数据分析、外链、多语言、程序化 SEO、AI SEO、惩罚恢复
 - `docs/case-studies/` — 案例：内容站、工具站
 
 ```bash
 cd seo-book
 npm install
-npm run dev      # 本地预览，默认 http://localhost:5173
-npm run build    # 构建
-npm run preview  # 预览构建结果
+npm run dev          # 本地预览，默认 http://localhost:5173
+npm run build        # 构建 VitePress 站点
+npm run build:static # 生成离线静态站点（输出至 seo-book/static/index.html，可直接用浏览器打开）
+npm run preview      # 预览构建结果
 ```
 
 需要 Node.js >= 16、npm >= 7。站点自身的说明见 [`seo-book/README.md`](seo-book/README.md)。

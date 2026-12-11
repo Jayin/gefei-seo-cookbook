@@ -48,6 +48,16 @@ npm run dev
 npm run build
 ```
 
+### 生成离线阅读静态站点
+
+如果希望不启动本地服务器、直接通过浏览器打开本地文件阅读全部教程与文章，可运行：
+
+```bash
+npm run build:static
+```
+
+生成完成后直接打开 `static/index.html` 即可离线浏览（`static/` 为构建产物，不纳入 Git 版本控制）。
+
 ### 预览生产版本
 
 ```bash

@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
+    "build:static": "node scripts/build-static.mjs",
     "preview": "vitepress preview docs"
   },
   "keywords": [],
