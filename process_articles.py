@@ -239,6 +239,19 @@ def remove_marketing(content):
     return content
 
 
+MAX_FILENAME_BYTES = 200
+
+
+def safe_filename(filename: str, max_bytes: int = MAX_FILENAME_BYTES) -> str:
+    """按 UTF-8 字节长度截断文件名，避免超出 Linux 文件系统 255 字节上限"""
+    if len(filename.encode('utf-8')) <= max_bytes:
+        return filename
+    stem, ext = os.path.splitext(filename)
+    limit = max(1, max_bytes - len(ext.encode('utf-8')))
+    truncated = stem.encode('utf-8')[:limit].decode('utf-8', errors='ignore').rstrip('_ ')
+    return f"{truncated}{ext}"
+
+
 def process_all():
     root = Path(__file__).resolve().parent
     input_dir = root / 'gefei_offical_article'
@@ -281,13 +294,14 @@ def process_all():
                 skipped.append((f.name, len(cleaned.strip())))
                 continue
 
-            # 保存
-            output_path = output_dir / category / f.name
+            # 保存（限制单文件名 UTF-8 字节长度以兼容 Linux/ext4/btrfs）
+            out_name = safe_filename(f.name)
+            output_path = output_dir / category / out_name
             output_path.write_text(cleaned, encoding='utf-8')
 
             if category not in results:
                 results[category] = []
-            results[category].append(f.name)
+            results[category].append(out_name)
 
         except Exception as e:
             print(f"  错误: {f.name}: {e}")
